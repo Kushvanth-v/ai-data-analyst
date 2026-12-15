@@ -55,6 +55,20 @@ cd frontend
 npm.cmd run dev
 ```
 
+## Deploying the Backend to Render
+
+The repository root `requirements.txt` includes the backend dependencies, so Render's build command can be:
+
+```text
+pip install -r requirements.txt
+```
+
+Set the start command to:
+
+```text
+uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+```
+
 ## Running Tests
 ```powershell
 .\.venv\Scripts\pytest.exe backend\tests -v
