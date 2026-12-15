@@ -57,10 +57,10 @@ npm.cmd run dev
 
 ## Deploying the Backend to Render
 
-The repository root `requirements.txt` includes the backend dependencies, so Render's build command can be:
+The repository root `requirements.txt` includes the backend dependencies. Build the frontend as part of the Render build so the FastAPI app can serve the UI at `/`:
 
 ```text
-pip install -r requirements.txt
+pip install -r requirements.txt && npm --prefix frontend ci && npm --prefix frontend run build
 ```
 
 Set the start command to:
